@@ -1,0 +1,43 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: project-service
+  labels:               # <-- ADD THIS
+    app: project-service
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: project-service
+  template:
+    metadata:
+      labels:
+        app: project-service
+    spec:
+      containers:
+        - name: project-service
+          image: project-service:latest
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 3003
+          env:
+            - name: MONGO_URI
+              value: "mongodb://mongo:27017/slabai"
+            - name: PORT
+              value: "3003"
+            - name: AWS_ACCESS_KEY_ID
+              value: "dummy_access_key"
+            - name: AWS_SECRET_ACCESS_KEY
+              value: "dummy_secret_key"
+            - name: AWS_REGION
+              value: "ap-south-1"
+            - name: S3_BUCKET_NAME
+              value: "dummy-bucket"
+            - name: USE_REDIS
+              value: "true"
+            - name: REDIS_HOST
+              value: "redis"
+            - name: REDIS_PORT
+              value: "6379"
+            - name: DOWNLOAD_URL
+              value: "http://localhost:3003"

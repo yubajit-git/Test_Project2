@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: slabai-config
+data:
+  MONGO_URI: mongodb://mongodb:27017/slabai
+  REDIS_HOST: redis
+  REDIS_PORT: "6379"
+  DOWNLOAD_URL: http://localhost
